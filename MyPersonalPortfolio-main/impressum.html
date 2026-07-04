@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressum | Rasiel Moser</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        blue: { 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb' },
+                        cyan: { 400: '#22d3ee', 500: '#06b6d4' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617; /* slate-950 */
+            color: #e2e8f0; /* slate-200 */
+        }
+        
+        .bg-pattern {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-500/30 font-sans overflow-x-hidden">
+
+    <!-- Hintergrund Muster & Glows -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none">
+        <div class="absolute inset-0 bg-pattern opacity-[0.03]"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-600/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="font-mono font-bold text-xl text-cyan-400 hover:text-cyan-300 transition-colors">
+                &gt;_ rasiel.moser
+            </a>
+            <div class="flex gap-6 text-sm font-medium text-slate-400">
+                <a href="index.html" class="hover:text-cyan-400 transition-colors flex items-center gap-2 border border-slate-700 hover:border-cyan-500/50 bg-slate-900 px-4 py-2 rounded-lg">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    Zurück zur Startseite
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-4xl mx-auto px-6 py-32 min-h-screen">
+        <div class="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl p-8 md:p-12 shadow-2xl">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-100 mb-10 flex items-center gap-4 border-b border-slate-800 pb-6">
+                <i data-lucide="scale" class="w-8 h-8 text-cyan-500"></i>
+                Impressum
+            </h1>
+
+            <div class="space-y-10 text-slate-300 text-sm leading-relaxed">
+                
+                <section>
+                    <h3 class="text-lg font-bold text-slate-100 mb-3">Informationen gemäß § 5 TMG</h3>
+                    <p class="text-slate-400">
+                        Rasiel Moser<br>
+                        Obergimperner Str. 18<br>
+                        74906 Bad Rappenau
+                    </p>
+                </section>
+
+                <section>
+                    <h3 class="text-lg font-bold text-slate-100 mb-3">Kontakt</h3>
+                    <p class="text-slate-400">
+                        E-Mail: <a href="mailto:rasielmoser@gmail.com" class="text-cyan-400 hover:text-cyan-300 hover:underline transition-colors">rasielmoser@gmail.com</a>
+                    </p>
+                </section>
+
+                <section>
+                    <h3 class="text-lg font-bold text-slate-100 mb-3">Verantwortlich für den Inhalt gemäß § 55 Abs. 2 RStV</h3>
+                    <p class="text-slate-400">
+                        Rasiel Moser<br>
+                        Obergimperner Str. 18<br>
+                        74906 Bad Rappenau
+                    </p>
+                </section>
+
+                <div class="pt-8 border-t border-slate-800">
+                    <h3 class="text-2xl font-bold text-cyan-500 mb-6">Haftungsausschluss</h3>
+                    
+                    <section class="mb-8">
+                        <h4 class="text-base font-bold text-slate-200 mb-2">Haftung für Inhalte</h4>
+                        <p class="text-slate-400">
+                            Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG und den allgemeinen Gesetzen für unsere eigenen Inhalte auf diesen Seiten verantwortlich. Gemäß §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Sobald wir von solchen Rechtsverletzungen Kenntnis erlangen, werden wir die entsprechenden Inhalte umgehend entfernen.
+                        </p>
+                    </section>
+
+                    <section class="mb-8">
+                        <h4 class="text-base font-bold text-slate-200 mb-2">Haftung für Links</h4>
+                        <p class="text-slate-400">
+                            Unsere Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Daher können wir für diese fremden Inhalte keine Haftung übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zu diesem Zeitpunkt nicht erkennbar. Eine permanente Überwachung der verlinkten Seiten ist ohne konkrete Anhaltspunkte für einen Rechtsverstoß nicht zumutbar. Sobald wir von Rechtsverstößen Kenntnis erlangen, werden wir die entsprechenden Links umgehend entfernen.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h4 class="text-base font-bold text-slate-200 mb-2">Copyright</h4>
+                        <p class="text-slate-400">
+                            Die von den Seitenbetreibern auf diesen Seiten erstellten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie eine Urheberrechtsverletzung feststellen, bitten wir Sie, uns dies mitzuteilen. Wir werden die entsprechenden Inhalte nach Bekanntwerden umgehend entfernen.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-8 text-center text-slate-500 text-sm">
+        <p>&copy; 2026 Rasiel Moser. Made with passion & code.</p>
+    </footer>
+
+    <script>
+        // Initialisiere Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

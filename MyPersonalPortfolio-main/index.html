@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth dark"> <!-- 'dark' als Sandard -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasiel Moser | Portfolio</title>
+  <!---  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" /> -->
+    <link rel="stylesheet" href="./assets/css/style.css" type="text/css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Vorab-Check für das Theme, um Flackern zu verhindern -->
+    <script src="./assets/js/no_flackern.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Wichtig: Aktiviert Darkmode über Klassen
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        blue: { 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb' },
+                        cyan: { 400: '#22d3ee', 500: '#06b6d4' }
+                    },
+                    animation: {
+                        'ping-slow': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-[#020617] dark:text-slate-200 selection:bg-cyan-500/30 font-sans overflow-x-hidden">
+
+    <!-- Hintergrund Muster & Glows -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none">
+        <div class="absolute inset-0 bg-pattern opacity-[0.03] dark:opacity-[0.03] text-slate-900 dark:text-white">
+        </div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 dark:bg-blue-600/10 rounded-full blur-[120px]">
+        </div>
+        <div
+            class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/20 dark:bg-cyan-600/10 rounded-full blur-[120px]">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-mono font-bold text-xl text-cyan-600 dark:text-cyan-400">&gt;_ rasiel.moser</div>
+
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <a href="#home" data-i18n="nav_start"
+                        class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Start</a>
+                    <a href="#skills" data-i18n="nav_skills"
+                        class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Skills</a>
+                    <a href="#projekte" data-i18n="nav_projects"
+                        class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Projekte</a>
+                </div>
+
+                <!-- Controls (Theme & Lang) -->
+                <div class="flex items-center gap-3 ml-4 border-l border-slate-300 dark:border-slate-700 pl-4">
+                    <button id="lang-btn" onclick="toggleLang()"
+                        class="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 w-8 text-center transition-colors">
+                        EN
+                    </button>
+                    <button id="theme-btn" onclick="toggleTheme()"
+                        class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">
+                        <i data-lucide="moon" id="theme-icon" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center py-20 px-6 sm:px-12 pt-32">
+        <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+
+            <!-- Linke Seite: Text & CTA -->
+            <div class="space-y-8 fade-in-section is-visible">
+
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-mono text-cyan-600 dark:text-cyan-400 transition-colors">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                    </span>
+                    <span data-i18n="status_available">Available for Projects</span>
+                </div>
+
+                <div class="space-y-4">
+                    <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        <span data-i18n="hero_hi">Hey, ich bin</span> <br />
+                        <span
+                            class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 dark:from-blue-400 dark:via-cyan-400 dark:to-teal-400">
+                            Rasiel Moser
+                        </span>
+                    </h1>
+                    <p class="text-xl text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
+                        <span class="font-mono text-sm text-cyan-600 dark:text-cyan-500 mb-2 block">console.log("Hello,
+                            World!");</span>
+                        <span data-i18n="hero_desc">Erfolgreich abgeschlossener Fachinformatiker für
+                            Anwendungsentwicklung (SRH Neckargemünd). Im Webdesign bin ich seit 2020 aktiv und habe 2024
+                            meine Begeisterung für Datenbanken und komplexe Softwarearchitekturen entdeckt.</span>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 pt-4">
+                    <a href="#projekte"
+                        class="group flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-white dark:text-slate-950 px-6 py-3 rounded-lg font-bold transition-all duration-300 shadow-lg shadow-cyan-500/20 hover:-translate-y-0.5">
+                        <span data-i18n="btn_projects">Meine Projekte</span>
+                        <i data-lucide="chevron-right"
+                            class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="mailto:rasielmoser@gmail.com"
+                        class="flex items-center gap-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 px-6 py-3 rounded-lg font-medium transition-all duration-300 shadow-sm hover:-translate-y-0.5">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                        <span data-i18n="btn_contact">Kontakt</span>
+                    </a>
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex items-center gap-6 pt-4 text-slate-500 dark:text-slate-500">
+                    <a href="https://www.linkedin.com/in/rasiel-moser-6217a8330/" target="_blank"
+                        class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors flex items-center gap-2">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        <span class="text-sm font-medium">LinkedIn</span>
+                    </a>
+                    <a href="https://www.xing.com/profile/Rasiel_Moser080842" target="_blank"
+                        class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors flex items-center gap-2">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        <span class="text-sm font-medium">XING</span>
+                    </a>
+                    <a href="#"
+                        class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors flex items-center gap-2">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                        <span class="text-sm font-medium">GitHub</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Rechte Seite: Terminal Window (Bleibt immer dunkel!) -->
+            <div class="fade-in-section is-visible" style="transition-delay: 200ms;">
+                <div
+                    class="rounded-xl overflow-hidden bg-[#0a0f1c] border border-slate-800 shadow-2xl shadow-cyan-900/20">
+                    <!-- Terminal Header -->
+                    <div class="bg-slate-900 px-4 py-3 flex items-center gap-2 border-b border-slate-800">
+                        <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                        <div class="ml-4 flex items-center gap-2 text-xs font-mono text-slate-500">
+                            <i data-lucide="terminal" class="w-3 h-3"></i>
+                            rasiel@dev-env:~
+                        </div>
+                    </div>
+
+                    <!-- Terminal Body -->
+                    <div class="p-6 font-mono text-sm sm:text-base space-y-4 text-slate-300 h-[320px] overflow-y-auto"
+                        id="terminal-body">
+                        <div class="flex items-center gap-2">
+                            <span class="text-blue-400">rasiel@dev-env</span>:<span class="text-cyan-400">~</span>$
+                            <span class="text-slate-100 ml-2" id="typewriter-1"></span><span class="terminal-cursor"
+                                id="cursor-1"></span>
+                        </div>
+
+                        <div id="term-response-1" class="hidden text-slate-400 mt-2" data-i18n="term_res1">
+                            Rasiel Moser | Web- & Softwareentwickler aus Bad Rappenau
+                        </div>
+
+                        <div id="term-prompt-2" class="hidden mt-6">
+                            <div class="flex items-center gap-2">
+                                <span class="text-blue-400">rasiel@dev-env</span>:<span class="text-cyan-400">~</span>$
+                                <span class="text-slate-100 ml-2" id="typewriter-2"></span><span
+                                    class="terminal-cursor hidden" id="cursor-2"></span>
+                            </div>
+                        </div>
+
+                        <div id="term-response-2" class="hidden space-y-2 mt-4">
+                            <div class="flex items-center gap-2 text-slate-400">
+                                <i data-lucide="braces" class="w-4 h-4 text-amber-400"></i> <span
+                                    data-i18n="term_res2_1">[OK] Frontend Stack (HTML, CSS, JS, React, WP)</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-400">
+                                <i data-lucide="database" class="w-4 h-4 text-cyan-400"></i> <span
+                                    data-i18n="term_res2_2">[OK] Backend & DB (PHP, MySQL, Java, Python)</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-400">
+                                <i data-lucide="accessibility" class="w-4 h-4 text-blue-400"></i> <span
+                                    data-i18n="term_res2_3">[OK] Inklusion & Barrierefreiheit priorisiert</span>
+                            </div>
+                            <div class="mt-4">
+                                <span class="terminal-cursor"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section id="skills"
+        class="relative py-24 px-6 sm:px-12 border-t border-slate-200 dark:border-slate-800/50 bg-slate-100/50 dark:bg-slate-950/50 transition-colors">
+        <div class="relative z-10 max-w-5xl mx-auto">
+
+            <div class="text-center mb-16 fade-in-section">
+                <h2
+                    class="text-cyan-600 dark:text-cyan-500 font-mono text-sm tracking-widest uppercase mb-3 flex items-center justify-center gap-2">
+                    <i data-lucide="code-2" class="w-4 h-4"></i> ./skills.js --compile
+                </h2>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-100"
+                    data-i18n="skills_title">
+                    Technologien & Fähigkeiten
+                </h2>
+                <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg" data-i18n="skills_desc">
+                    Meine Programmiersprachen, Tools und konzeptionellen Schwerpunkte in der Softwareentwicklung.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+                <!-- Kategorie 1 -->
+                <div
+                    class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 md:p-8 hover:border-cyan-500/40 transition-all duration-300 group fade-in-section shadow-sm">
+                    <div class="flex items-center gap-4 mb-8 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+                        <div
+                            class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 group-hover:scale-110 group-hover:border-cyan-500/30 transition-transform duration-300">
+                            <i data-lucide="layout" class="w-6 h-6 text-cyan-600 dark:text-cyan-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100" data-i18n="cat_frontend">Web &
+                            Frontend</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">HTML
+                                & CSS</span>
+                        </li>
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">JavaScript
+                                (ES6+)</span>
+                        </li>
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">React
+                                & React Native</span>
+                        </li>
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">WordPress</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kategorie 2 -->
+                <div class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 md:p-8 hover:border-cyan-500/40 transition-all duration-300 group fade-in-section shadow-sm"
+                    style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-4 mb-8 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+                        <div
+                            class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 group-hover:scale-110 group-hover:border-cyan-500/30 transition-transform duration-300">
+                            <i data-lucide="database" class="w-6 h-6 text-cyan-600 dark:text-cyan-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100" data-i18n="cat_backend">Backend
+                            & Datenbanken</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">PHP</span>
+                        </li>
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">MySQL</span>
+                        </li>
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">Server-side
+                                Validation & APIs</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kategorie 3 -->
+                <div
+                    class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 md:p-8 hover:border-cyan-500/40 transition-all duration-300 group fade-in-section shadow-sm">
+                    <div class="flex items-center gap-4 mb-8 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+                        <div
+                            class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 group-hover:scale-110 group-hover:border-cyan-500/30 transition-transform duration-300">
+                            <i data-lucide="layers" class="w-6 h-6 text-cyan-600 dark:text-cyan-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100" data-i18n="cat_software">
+                            Softwareentwicklung</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">Java</span>
+                        </li>
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">Python</span>
+                        </li>
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors"
+                                data-i18n="skill_architectures">Softwarearchitekturen</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kategorie 4 -->
+                <div class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 md:p-8 hover:border-cyan-500/40 transition-all duration-300 group fade-in-section shadow-sm"
+                    style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-4 mb-8 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+                        <div
+                            class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 group-hover:scale-110 group-hover:border-cyan-500/30 transition-transform duration-300">
+                            <i data-lucide="wrench" class="w-6 h-6 text-cyan-600 dark:text-cyan-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100" data-i18n="cat_methods">Praxis
+                            & Methoden</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">DOM
+                                Manipulation & Arrays</span>
+                        </li>
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors">Event
+                                Handling in JS</span>
+                        </li>
+                        <li class="flex items-center gap-3 group/skill cursor-default">
+                            <div
+                                class="w-1.5 h-1.5 rounded-full bg-cyan-500/40 group-hover/skill:bg-cyan-500 group-hover/skill:scale-150 transition-all">
+                            </div>
+                            <span
+                                class="font-medium text-slate-700 dark:text-slate-300 group-hover/skill:text-cyan-600 dark:group-hover/skill:text-cyan-400 transition-colors"
+                                data-i18n="skill_a11y">Barrierefreiheit (A11y)</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJEKTE SECTION ==================== -->
+    <section id="projekte"
+        class="relative py-24 px-6 sm:px-12 border-t border-slate-200 dark:border-slate-800/50 bg-white dark:bg-slate-950 transition-colors">
+        <div class="relative z-10 max-w-5xl mx-auto">
+
+            <!-- Header -->
+            <div class="text-center mb-16 fade-in-section">
+                <h2
+                    class="text-cyan-600 dark:text-cyan-500 font-mono text-sm tracking-widest uppercase mb-3 flex items-center justify-center gap-2">
+                    <i data-lucide="folder-git-2" class="w-4 h-4"></i> ./projects.sh --list
+                </h2>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-100"
+                    data-i18n="projects_title">
+                    Projekte & Erfahrung
+                </h2>
+            </div>
+
+            <!-- Wrapper für Abstände zwischen den Projekten -->
+            <div class="space-y-8">
+
+                <!-- Projekt 1: Innoversa Factory GmbH -->
+                <div
+                    class="bg-slate-50 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-slate-800/80 rounded-2xl p-8 hover:border-cyan-500/40 transition-all duration-300 fade-in-section shadow-sm">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="w-full md:w-2/3 space-y-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Innoversa Factory GmbH
+                                </h3>
+                                <p class="text-cyan-600 dark:text-cyan-400 font-mono text-sm mt-1"
+                                    data-i18n="proj_subtitle">Neckargemünd • Praktikum / Projektarbeit</p>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="proj_desc">
+                                Mitarbeit in einem Unternehmen, das sich neben der Softwareentwicklung stark für
+                                <strong>Inklusion, Barrierefreiheit und die Förderung von Menschen mit Autismus</strong>
+                                einsetzt. Hier konnte ich mein Wissen erweitern und an Projekten arbeiten, die sowohl
+                                technisch als auch gesellschaftlich sinnvoll waren.
+                            </p>
+                            <ul class="space-y-3 text-slate-700 dark:text-slate-300">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-cyan-600 dark:text-cyan-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj_li1"><strong>Frontend & Layout:</strong> Konzeption der neuen
+                                        Seitenstruktur und Umsetzung mit HTML, CSS, JavaScript und PHP.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-cyan-600 dark:text-cyan-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj_li2"><strong>Sicheres Kontaktformular:</strong> Integration
+                                        inklusive serverseitiger Validierung mit PHP und reCAPTCHA zum sicheren
+                                        Datenhandling.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-cyan-600 dark:text-cyan-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj_li3"><strong>Dynamische Galerie:</strong> Entwicklung eines
+                                        Artikel-Bildersystems mit JavaScript und Modal-Funktionen.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-cyan-600 dark:text-cyan-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj_li4"><strong>Content Management:</strong> Dynamische Inhalte
+                                        durch Arrays, Event-Handling und DOM-Manipulation in JavaScript.</span>
+                                </li>
+                            </ul>
+                            <div class="pt-4">
+                                <a href="https://www.innoversa-factory.com" target="_blank"
+                                    class="inline-flex items-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-cyan-600 dark:text-cyan-400 px-5 py-2.5 rounded-lg font-medium transition-all duration-300 shadow-sm hover:-translate-y-0.5">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    <span data-i18n="proj_btn">Zur Innoversa Factory Website</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div
+                            class="w-full md:w-1/3 bg-white dark:bg-slate-950 rounded-xl p-6 border border-slate-200 dark:border-slate-800/80 shadow-sm">
+                            <h4 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4"
+                                data-i18n="proj_tech">Verwendete Tech</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20 rounded-md text-xs font-mono">HTML5</span>
+                                <span
+                                    class="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20 rounded-md text-xs font-mono">CSS3</span>
+                                <span
+                                    class="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20 rounded-md text-xs font-mono">JavaScript</span>
+                                <span
+                                    class="px-3 py-1 bg-cyan-100 dark:bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-500/20 rounded-md text-xs font-mono">PHP</span>
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md text-xs font-mono">DOM
+                                    Manipulation</span>
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md text-xs font-mono">reCAPTCHA</span>
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md text-xs font-mono"
+                                    data-i18n="skill_a11y">Barrierefreiheit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projekt 2: Lorem Ipsum -->
+           <!--    <div
+                    class="bg-slate-50 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-slate-800/80 rounded-2xl p-8 hover:border-emerald-500/40 transition-all duration-300 fade-in-section shadow-sm">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="w-full md:w-2/3 space-y-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Lorem Ipsum Project
+                                </h3>
+                                <p class="text-emerald-600 dark:text-emerald-400 font-mono text-sm mt-1"
+                                    data-i18n="proj2_subtitle">Lorem City • Ipsum / Dolor</p>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="proj2_desc">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                            </p>
+                            <ul class="space-y-3 text-slate-700 dark:text-slate-300">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-emerald-600 dark:text-emerald-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj2_li1"><strong>Sit Amet:</strong> Consectetur adipiscing elit,
+                                        sed do eiusmod tempor incididunt ut labore.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-emerald-600 dark:text-emerald-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj2_li2"><strong>Magna Aliqua:</strong> Ut enim ad minim veniam,
+                                        quis nostrud exercitation ullamco laboris.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-emerald-600 dark:text-emerald-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj2_li3"><strong>Commodo Consequat:</strong> Duis aute irure
+                                        dolor in reprehenderit in voluptate velit esse cillum.</span>
+                                </li>
+                            </ul>
+                            <div class="pt-4">
+                                <a href="#" target="_blank"
+                                    class="inline-flex items-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-emerald-600 dark:text-emerald-400 px-5 py-2.5 rounded-lg font-medium transition-all duration-300 shadow-sm hover:-translate-y-0.5">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    <span data-i18n="proj2_btn">Zum Lorem Ipsum Projekt</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div
+                            class="w-full md:w-1/3 bg-white dark:bg-slate-950 rounded-xl p-6 border border-slate-200 dark:border-slate-800/80 shadow-sm">
+                            <h4 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4"
+                                data-i18n="proj2_tech">Verwendete Tech</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 bg-indigo-100 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/20 rounded-md text-xs font-mono">Lorem</span>
+                                <span
+                                    class="px-3 py-1 bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 rounded-md text-xs font-mono">Ipsum</span>
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md text-xs font-mono">Dolor</span>
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md text-xs font-mono">Sit
+                                    Amet</span>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+
+                <div
+                    class="bg-slate-50 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-slate-800/80 rounded-2xl p-8 hover:border-purple-500/40 transition-all duration-300 fade-in-section shadow-sm">
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="w-full md:w-2/3 space-y-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Portfolio:
+                                    Geschäftsführerin Dr.Leila Mekacher Innoversa Factory</h3>
+                                <p class="text-purple-600 dark:text-purple-400 font-mono text-sm mt-1"
+                                    data-i18n="proj3_subtitle">Teamprojekt • Webentwicklung & Design</p>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="proj3_desc">
+                                Im Rahmen eines Gemeinschaftsprojekts mit meiner Kollegin haben wir eine
+                                Portfolio-Website für die Geschäftsführerin der Innoversa Factory GmbH entwickelt. Der
+                                Fokus lag auf einer klaren Struktur, benutzerfreundlicher Navigation und einer
+                                ansprechenden Präsentation aller Inhalte – von der Startseite über Lebenslauf,
+                                Publikationen und Awards bis hin zu News.
+                            </p>
+                            <ul class="space-y-3 text-slate-700 dark:text-slate-300">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-purple-600 dark:text-purple-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj3_li1"><strong>Code-Optimierung & Design:</strong> Anpassung
+                                        und Optimierung von JavaScript-Funktionen, gezielte CSS-Anpassungen sowie
+                                        allgemeines Bugfixing auf der gesamten Website.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-purple-600 dark:text-purple-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj3_li2"><strong>Interaktive Komponenten:</strong>
+                                        Implementierung von modalen Bildergalerien, Smooth-Scrolling-Navigation und
+                                        dynamischen Inhaltsaktualisierungen via JavaScript.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2"
+                                        class="w-5 h-5 text-purple-600 dark:text-purple-500 mt-0.5 shrink-0"></i>
+                                    <span data-i18n="proj3_li3"><strong>Inhaltsverwaltung & Rechtliches:</strong>
+                                        Komplette Überarbeitung des „MINT“-Bereichs sowie Erstellung und kontinuierliche
+                                        Pflege der rechtlichen Seiten (Impressum, Datenschutz).</span>
+                                </li>
+                            </ul>
+                            <div class="pt-4">
+                                <a href="#" target="_blank"
+                                    class="inline-flex items-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-purple-600 dark:text-purple-400 px-5 py-2.5 rounded-lg font-medium transition-all duration-300 shadow-sm hover:-translate-y-0.5">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    <span data-i18n="proj3_btn">Zum Portfolio</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div
+                            class="w-full md:w-1/3 bg-white dark:bg-slate-950 rounded-xl p-6 border border-slate-200 dark:border-slate-800/80 shadow-sm">
+                            <h4 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4"
+                                data-i18n="proj3_tech">Verwendete Tech & Skills</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-500/20 rounded-md text-xs font-mono">JavaScript</span>
+                                <span
+                                    class="px-3 py-1 bg-fuchsia-100 dark:bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-400 border border-fuchsia-200 dark:border-fuchsia-500/20 rounded-md text-xs font-mono">CSS3</span>
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md text-xs font-mono">HTML5</span>
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md text-xs font-mono">DOM
+                                    Manipulation</span>
+                                <span
+                                    class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md text-xs font-mono">Team
+                                    Collaboration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!---here can make more Projekts Sections-->
+
+            </div> <!-- Ende Wrapper -->
+
+        </div>
+
+
+
+        <!-- Stationen & Partner Tags -->
+        <div
+            class="mt-12 bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 md:p-8 fade-in-section shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2 flex items-center gap-3">
+                <i data-lucide="target" class="w-5 h-5 text-cyan-600 dark:text-cyan-500"></i>
+                <span data-i18n="interests_title">Interessen & Ziele</span>
+            </h3>
+            <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm" data-i18n="interests_desc">Mein Ziel ist es,
+                praktische Erfahrungen zu sammeln und mich in allen Bereichen der Entwicklung weiterzuentwickeln.</p>
+            <div class="flex flex-wrap gap-3">
+                <span
+                    class="px-4 py-2 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800/50 rounded-lg text-blue-700 dark:text-blue-300 text-sm font-medium cursor-default">Frontend
+                    Dev</span>
+                <span
+                    class="px-4 py-2 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800/50 rounded-lg text-blue-700 dark:text-blue-300 text-sm font-medium cursor-default">Backend
+                    Tech</span>
+                <span
+                    class="px-4 py-2 bg-cyan-50 dark:bg-cyan-900/30 border border-cyan-200 dark:border-cyan-800/50 rounded-lg text-cyan-700 dark:text-cyan-300 text-sm font-medium cursor-default">React
+                    & React Native</span>
+                <span
+                    class="px-4 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-700 dark:text-slate-300 text-sm font-medium cursor-default">Java
+                    & Python</span>
+                <span
+                    class="px-4 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-700 dark:text-slate-300 text-sm font-medium cursor-default">MySQL
+                    & PHP</span>
+                <span
+                    class="px-4 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-700 dark:text-slate-300 text-sm font-medium cursor-default">Web-Design
+                    & WordPress</span>
+                <span
+                    class="px-4 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-700 dark:text-slate-300 text-sm font-medium cursor-default"
+                    data-i18n="tag_inclusion">Inklusive Software</span>
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-8 text-center text-slate-500 text-sm transition-colors">
+        <div class="flex justify-center items-center gap-6 mb-6">
+            <a href="https://www.linkedin.com/in/rasiel-moser-6217a8330/" target="_blank"
+                class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+            <a href="https://www.xing.com/profile/Rasiel_Moser080842" target="_blank"
+                class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                <i data-lucide="github" class="w-5 h-5"></i>
+            </a>
+        </div>
+        <p>&copy; 2026 Rasiel Moser. Made with passion & code.</p>
+        <div class="mt-4 flex justify-center gap-4">
+            <a href="impressum.html"
+                class="text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors underline-offset-4 hover:underline">
+                Impressum
+            </a>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <a href="Datenschutz.html" data-i18n="footer_privacy"
+                class="text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors underline-offset-4 hover:underline">
+                Datenschutzerklärung
+            </a>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logik -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
